@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>17764 Semaine d'immersion B1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Styles simples, lisibles et responsives -->
+  <style>
+    :root {
+      --primary: #0b3c73;
+      --secondary: #f5a623;
+      --bg: #f5f7fa;
+      --text: #111111;
+      --accent-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    a:focus,
+    button:focus,
+    summary:focus {
+      outline: 3px solid var(--secondary);
+      outline-offset: 2px;
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--accent-bg);
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .logo {
+      flex: 0 0 120px;
+    }
+
+    .logo img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .header-text {
+      flex: 1 1 260px;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      color: #333333;
+    }
+
+    .info-session {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .badge-dates {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.3rem;
+      margin-right: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .section-card {
+      background: var(--accent-bg);
+      margin: 1rem 1.5rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-card h2 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .programme-accordion details {
+      border: 1px solid #dde1e7;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      background: #fafbff;
+    }
+
+    .programme-accordion summary {
+      cursor: pointer;
+      padding: 0.7rem 0.9rem;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    .programme-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .programme-accordion summary::before {
+      content: "▸ ";
+      color: var(--primary);
+    }
+
+    details[open] summary::before {
+      content: "▾ ";
+    }
+
+    .programme-accordion .content {
+      padding: 0.4rem 0.9rem 0.9rem 0.9rem;
+      border-top: 1px solid #dde1e7;
+      font-size: 0.95rem;
+    }
+
+    .programme-accordion ul {
+      padding-left: 1.1rem;
+      margin: 0.3rem 0;
+    }
+
+    .flex-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .flex-item {
+      flex: 1 1 260px;
+    }
+
+    .downloads a {
+      display: inline-block;
+      margin: 0.3rem 0.3rem 0.3rem 0;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #111111;
+    }
+
+    .map-container {
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 2px solid #dde1e7;
+      min-height: 250px;
+    }
+
+    .map-container iframe {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+    }
+
+    .visual {
+      text-align: center;
+    }
+
+    .visual img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.75rem;
+      border: 2px solid #dde1e7;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      border-top: 3px solid var(--primary);
+      background: #0b3c73;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #ffe8b3;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+    }
+
+    .footer-col {
+      flex: 1 1 220px;
+    }
+
+    @media (max-width: 700px) {
+      header,
+      main,
+      footer {
+        padding: 1rem;
+      }
+
+      .section-card {
+        margin: 0.75rem 0.5rem;
+        padding: 1rem 1.1rem;
+      }
+
+      .tagline {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo" aria-hidden="true">
+      <!-- Tu utiliseras ton vrai fichier logo.png à la racine -->
+      <img src="logo.png" alt="Logo de l'organisme de formation">
+    </div>
+
+    <div class="header-text">
+      <h1>17764 Semaine d'immersion B1</h1>
+      <p class="tagline">
+        Une semaine intensive pour consolider un anglais professionnel B1, gagner en confiance à l’oral et progresser sur des situations concrètes au travail.
+      </p>
+
+      <div class="info-session" aria-label="Informations pratiques de la session">
+        <!-- À ADAPTER : remplace ci-dessous par tes vraies dates -->
+        <div>
+          <span class="badge-dates">Dates</span>
+          <span>du 01/12/2025 au 05/12/2025</span>
+        </div>
+        <div>
+          <span class="badge-dates">Horaires</span>
+          <span>9h00 à 17h00</span>
+        </div>
+        <div>
+          <span class="badge-dates">Lieu</span>
+          <span>23 rue de la gare, 56690 Landevant</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main aria-labelledby="titre-formation">
+    <!-- PROGRAMME EN ACCORDÉON -->
+    <section class="section-card" aria-label="Programme de la semaine">
+      <h2>Programme de la semaine</h2>
+      <p>
+        Ci-dessous, un résumé par journée. Le programme détaillé reste disponible en PDF pour consultation avant et pendant la formation.
+      </p>
+
+      <div class="programme-accordion">
+        <!-- Jour 1 -->
+        <details>
+          <summary>Jour 1 – Introductions & projets</summary>
+          <div class="content">
+            <p><strong>Objectifs principaux :</strong></p>
+            <ul>
+              <li>Faire connaissance, présenter son rôle et ses projets en anglais.</li>
+              <li>Revoir les grandes catégories de mots et le vocabulaire clé.</li>
+              <li>Découvrir l’histoire de l’anglais et son impact sur le vocabulaire.</li>
+              <li>Décrire ce que l’on fait au quotidien ainsi que les projets en cours.</li>
+            </ul>
+            <p>
+              Focus grammatical : présent simple, présent continu, marqueurs de temps, formulations pour parler de soi et de son équipe. [file:11]
+            </p>
+          </div>
+        </details>
+
+        <!-- Jour 2 -->
+        <details>
+          <summary>Jour 2 – KPI & chiffres</summary>
+          <div class="content">
+            <p><strong>Objectifs principaux :</strong></p>
+            <ul>
+              <li>Identifier le vocabulaire pour parler d’indicateurs clés de performance (KPI).</li>
+              <li>Présenter et commenter des chiffres en anglais.</li>
+              <li>Travailler les verbes de mouvement et les tendances.</li>
+              <li>Mettre en pratique la présentation de KPI propres à son activité.</li>
+            </ul>
+            <p>
+              Focus grammatical : passé simple, verbes de mouvement, langage pour décrire l’évolution de résultats. [file:11]
+            </p>
+          </div>
+        </details>
+
+        <!-- Jour 3 -->
+        <details>
+          <summary>Jour 3 – Small talk & échanges informels</summary>
+          <div class="content">
+            <p><strong>Objectifs principaux :</strong></p>
+            <ul>
+              <li>Initier et entretenir le small talk en anglais dans un contexte professionnel.</li>
+              <li>Réutiliser le présent parfait et le passé simple pour parler d’expériences.</li>
+              <li>Mettre en pratique à travers des activités « out & about ».</li>
+            </ul>
+            <p>
+              Focus grammatical : présent parfait (have you ever… ?), questions au passé simple, structures pour maintenir la conversation. [file:11]
+            </p>
+          </div>
+        </details>
+
+        <!-- Jour 4 -->
+        <details>
+          <summary>Jour 4 – Communication & réunions</summary>
+          <div class="content">
+            <p><strong>Objectifs principaux :</strong></p>
+            <ul>
+              <li>Acquérir des expressions pour gérer les problèmes de communication.</li>
+              <li>Participer activement à des réunions (donner son avis, réagir, reformuler).</li>
+              <li>Découvrir des outils pour la communication écrite et l’écoute active.</li>
+              <li>Explorer des usages d’outils d’IA pour soutenir la rédaction et l’autoformation.</li>
+            </ul>
+            <p>
+              Focus compétences : prise de parole en réunion, stratégies d’écoute, compréhension de documents et d’outils numériques. [file:11]
+            </p>
+          </div>
+        </details>
+
+        <!-- Jour 5 -->
+        <details>
+          <summary>Jour 5 – Le futur & plan d’action</summary>
+          <div class="content">
+            <p><strong>Objectifs principaux :</strong></p>
+            <ul>
+              <li>Identifier le langage pour parler de projets futurs, plans de voyage et arrangements.</li>
+              <li>Discuter et négocier des actions futures en anglais.</li>
+              <li>Finaliser les documents de suivi (plan d’action, évaluation, etc.).</li>
+              <li>Travailler la mémorisation du vocabulaire à travers des activités ludiques.</li>
+            </ul>
+            <p>
+              Focus grammatical : structures pour exprimer le futur (arrangements, projets, intentions) et consolidation du vocabulaire acquis. [file:11]
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CARTE + TÉLÉCHARGEMENTS + VISUEL -->
+    <section class="section-card">
+      <div class="flex-layout">
+        <!-- Téléchargements -->
+        <div class="flex-item downloads" aria-label="Documents de la formation">
+          <h2>Documents à télécharger</h2>
+          <p>
+            Les supports détaillés sont mis à disposition avant la formation pour faciliter la préparation et l’accessibilité des contenus.
+          </p>
+          <a class="btn-primary" href="Programme.pdf" target="_blank" rel="noopener">
+            Télécharger le programme détaillé (PDF)
+          </a>
+          <!-- Quand tu ajouteras livret-stagiaire.pdf à la racine, ce bouton fonctionnera -->
+          <a class="btn-secondary" href="livret-stagiaire.pdf" target="_blank" rel="noopener">
+            Livret stagiaire (PDF)
+          </a>
+          <p style="font-size:0.85rem; margin-top:0.7rem;">
+            Les documents sont fournis en format PDF accessible pour faciliter la lecture à l’écran ou l’impression.
+          </p>
+        </div>
+
+        <!-- Carte Google Maps -->
+        <div class="flex-item" aria-label="Localisation de la formation">
+          <h2>Lieu de la formation</h2>
+          <p>
+            Les locaux sont situés à proximité des transports, à l’adresse suivante : 23 rue de la gare, 56690 Landevant.
+          </p>
+          <div class="map-container" role="img" aria-label="Carte interactive Google Maps vers 23 rue de la gare, 56690 Landevant">
+            <!-- Code embed standard sans clé API (via interface Google Maps : Partager &gt; Intégrer une carte) [web:13][web:16][web:19] -->
+            <iframe
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=23+rue+de+la+gare+56690+Landevant&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Visuel thématique -->
+        <div class="flex-item visual" aria-label="Visuel thématique de la formation">
+          <h2>Thème de la semaine</h2>
+          <p>
+            Une semaine d’immersion en anglais professionnel, centrée sur les situations réelles : réunions, KPI, échanges informels et projets futurs.
+          </p>
+          <!-- Quand tu ajouteras ton image thématique à la racine (ex: visuel-b1.png), adapte le nom ci-dessous -->
+          <img src="visuel-b1.png" alt="Illustration d’une équipe en formation en anglais au travail">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid" aria-label="Informations complémentaires et inclusion">
+      <div class="footer-col">
+        <h3>Contact formateur</h3>
+        <p>
+          Pour toute question sur le contenu, le niveau B1 ou l’adaptation à votre poste, vous pouvez contacter le formateur par e-mail ou téléphone.
+        </p>
+        <p>
+          E-mail : <a href="mailto:formateur@example.com">formateur@example.com</a><br>
+          Téléphone : 06 00 00 00 00
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Inclusion & handicap</h3>
+        <p>
+          L’organisme de formation s’engage à adapter, dans la mesure du possible, les modalités pédagogiques aux besoins spécifiques des stagiaires.
+        </p>
+        <p>
+          <a href="politique-inclusion-handicap.html">
+            Consulter la politique d’inclusion et de gestion du handicap
+          </a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Accessibilité & RSE</h3>
+        <p>
+          Page conçue avec une mise en page sobre, un contraste élevé et des textes lisibles sur mobile ou ordinateur, en cohérence avec une démarche RSE.
+        </p>
+        <p>
+          Les supports numériques sont privilégiés afin de limiter les impressions papier et de favoriser l’accès à distance aux contenus.
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
